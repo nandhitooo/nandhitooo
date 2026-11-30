@@ -9,7 +9,7 @@ change instead of re-exporting from a design tool.
 
 | File | Output |
 | --- | --- |
-| `markdown-converter.html` | `../projects/markdown-converter-banner.jpg` |
+| `markdown-converter.html` | `../projects/markdown-converter-banner.jpg` (self-contained design, does not use `base.css`) |
 | `bumdesma-absensi.html` | `../projects/bumdesma-absensi-banner.jpg` |
 | `wgym.html` | `../projects/wgym-banner.jpg` |
 | `jarvis.html` | `../projects/jarvis-rust.jpg` |
@@ -26,6 +26,7 @@ cd assets/banners
 ./render.sh              # all four banners
 ./render.sh wgym         # just one
 QUALITY=2 ./render.sh     # better JPEG quality (default 3, lower is better)
+SCALE=2 ./render.sh markdown-converter   # supersample, then downscale to 1280x480
 CHROME=/path/to/chrome ./render.sh
 ```
 
@@ -40,7 +41,8 @@ Then commit the updated JPEGs in `assets/projects/`.
   tint, `--accent-ink`/`--accent-line` the eyebrow, `--h1-end` the title
   gradient, `--span-1`/`--span-2` the subtitle gradient, and
   `--panel-glow`/`--panel-border` the preview panel.
-- **Layout and spacing** — change `base.css` once; all four banners follow.
+- **Layout and spacing** — change `base.css` once; the three HUD banners follow.
+  `markdown-converter.html` carries its own styles and fonts (Geist / Geist Mono).
 - **Preview image** — use `class="shot"` for a full screenshot (whole UI
   visible), `class="cover"` for full-bleed artwork, or the `.stage` + `.ring`
   markup for a centered app icon. Drop the new file in `images/` and point the

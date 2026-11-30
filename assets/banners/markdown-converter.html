@@ -1,60 +1,394 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<title>Markdown Converter — banner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="base.css" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --a1: 139, 92, 246; --r1: .28;
-    --a2: 56, 189, 248; --r2: .16;
-    --grid: 120, 200, 255;
-    --frame-border: rgba(125, 211, 252, .22);
-    --bracket: rgba(34, 211, 238, .85);
-    --glow1: 34, 211, 238; --glow2: 167, 139, 250;
-    --accent-ink: #67e8f9; --accent-line: #22d3ee;
-    --h1-end: #93c5fd; --h1-glow: rgba(96, 165, 250, .55);
-    --span-1: #c4b5fd; --span-2: #7c3aed;
-    --sub-ink: #b6d7ea;
-    --chip-border: rgba(125, 211, 252, .4); --chip-ink: #bae6fd; --chip-bg: 14, 116, 144;
-    --foot-ink: #7dd3fc;
-    --panel-border: rgba(125, 211, 252, .55);
-    --panel-glow: rgba(56, 189, 248, .22);
-    --bar-border: rgba(125, 211, 252, .28);
-    --title-size: 62px; --title-ls: .02em;
-    --span-size: 34px; --span-ls: .16em;
+    --ink: #f6f5f9;
+    --muted: rgba(246, 245, 249, .48);
+    --faint: rgba(246, 245, 249, .3);
+    --hair: rgba(255, 255, 255, .10);
+    --violet: 139, 92, 246;
+    --ease: cubic-bezier(.32, .72, 0, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 1280px;
+    height: 480px;
+    overflow: hidden;
+  }
+
+  body {
+    position: relative;
+    background: #050506;
+    color: var(--ink);
+    font-family: 'Geist', 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  /* ---------- atmosphere ---------- */
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orb-a {
+    width: 780px; height: 780px;
+    top: -300px; right: -190px;
+    background: radial-gradient(circle at 50% 50%, rgba(var(--violet), .30), rgba(var(--violet), .10) 42%, transparent 68%);
+    filter: blur(30px);
+  }
+  .orb-b {
+    width: 620px; height: 520px;
+    bottom: -320px; left: -180px;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, .16), rgba(56, 189, 248, .05) 45%, transparent 70%);
+    filter: blur(40px);
+  }
+  .halo {
+    position: absolute;
+    width: 640px; height: 640px;
+    top: 50%; right: 40px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .halo::after {
+    content: "";
+    position: absolute;
+    inset: 64px;
+    border: 1px solid rgba(255, 255, 255, .04);
+    border-radius: 50%;
+  }
+
+  /* ---------- layout ---------- */
+
+  .stage {
+    position: relative;
+    height: 100%;
+    padding: 0 56px 0 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .left { width: 528px; flex: none; }
+
+  /* ---------- copy ---------- */
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 13px 7px 11px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .035);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .52);
+    white-space: nowrap;
+  }
+  .eyebrow .pulse {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(var(--violet), .16);
+  }
+  .eyebrow .sep {
+    width: 1px; height: 9px;
+    background: rgba(255, 255, 255, .16);
+  }
+
+  h1 {
+    margin: 22px 0 0 -4px;
+    font-size: 78px;
+    font-weight: 500;
+    line-height: .94;
+    letter-spacing: -.048em;
+  }
+  h1 span { display: block; }
+  h1 .l1 {
+    background: linear-gradient(178deg, #ffffff 34%, #cfcadd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1 .l2 {
+    background: linear-gradient(178deg, #e4dbff 12%, #b5a1ee 62%, #8b74d8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 14px 48px rgba(var(--violet), .30);
+  }
+
+  .sub {
+    margin-top: 26px;
+    max-width: 432px;
+    font-size: 14.5px;
+    line-height: 1.62;
+    letter-spacing: -.004em;
+    color: var(--muted);
+  }
+  .sub b {
+    font-weight: 500;
+    color: rgba(255, 255, 255, .82);
+  }
+
+  .chips {
+    display: flex;
+    gap: 7px;
+    margin-top: 22px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .035);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .6);
+  }
+  .chip::before {
+    content: "";
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(167, 139, 250, .8);
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 30px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .01em;
+    color: var(--faint);
+  }
+  .foot .mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px; height: 19px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    font-size: 8.5px;
+    color: rgba(255, 255, 255, .55);
+  }
+
+  /* ---------- slab (double bezel) ---------- */
+
+  .art {
+    position: relative;
+    width: 606px;
+    flex: none;
+    transform: rotate(-1.35deg);
+  }
+
+  .shell {
+    padding: 7px;
+    border-radius: 30px;
+    background: linear-gradient(158deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .022) 46%, rgba(255, 255, 255, .06));
+    box-shadow:
+      0 44px 90px -28px rgba(0, 0, 0, .92),
+      0 10px 30px -12px rgba(0, 0, 0, .8),
+      0 0 70px -6px rgba(var(--violet), .22);
+  }
+
+  .screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 23px;
+    background: #0c0c11;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, .12),
+      inset 0 0 0 1px rgba(0, 0, 0, .55);
+  }
+
+  .chrome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 33px;
+    padding: 0 13px;
+    background: linear-gradient(180deg, #141419, #0e0e13);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+  }
+  .dot:first-child { background: rgba(255, 255, 255, .30); }
+
+  .url {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3.5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .05);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 8.5px;
+    letter-spacing: .015em;
+    color: rgba(255, 255, 255, .40);
+    white-space: nowrap;
+  }
+  .url .lock {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(167, 139, 250, .85);
+  }
+
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(.88) contrast(1.04) brightness(.94);
+  }
+
+  /* seat the bright UI into the dark scene without dulling it */
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 33px 0 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(5, 5, 6, .22), transparent 12%),
+      linear-gradient(0deg, rgba(5, 5, 6, .30), transparent 14%),
+      linear-gradient(90deg, rgba(5, 5, 6, .18), transparent 8%, transparent 92%, rgba(5, 5, 6, .18));
+  }
+
+  /* ---------- floating proof chip ---------- */
+
+  .badge {
+    position: absolute;
+    left: -26px;
+    bottom: -21px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow:
+      0 18px 40px -12px rgba(0, 0, 0, .9),
+      inset 0 1px 0 rgba(255, 255, 255, .10);
+    transform: rotate(1.35deg);
+  }
+  .badge .inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 12px;
+    border-radius: 999px;
+    background: #0d0d13;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .045);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .62);
+    white-space: nowrap;
+  }
+  .badge .live {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .14);
+  }
+
+  /* ---------- grain ---------- */
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: .05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 </style>
 </head>
 <body>
-  <div class="grid"></div>
-  <div class="frame"></div>
-  <div class="glowline top"></div>
-  <div class="glowline bottom"></div>
-  <div class="content">
-    <div class="left">
-      <div class="eyebrow">PROJECT 01 // WEB APP</div>
-      <h1>MARKDOWN<span>CONVERTER</span></h1>
-      <div class="sub">DOCX / PDF &#8646; MARKDOWN — 100% IN YOUR BROWSER</div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="halo"></div>
+
+  <div class="stage">
+    <section class="left">
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        Project 01
+        <span class="sep"></span>
+        Browser tool
+      </div>
+
+      <h1>
+        <span class="l1">Markdown</span>
+        <span class="l2">Converter</span>
+      </h1>
+
+      <p class="sub">
+        <b>DOCX and PDF in</b>, clean Markdown out. The whole conversion runs
+        inside your browser — files never leave your device.
+      </p>
+
       <div class="chips">
-        <div class="chip">React 19</div>
-        <div class="chip">Vite</div>
-        <div class="chip">PDF.js</div>
-        <div class="chip">Mermaid</div>
+        <span class="chip">React 19</span>
+        <span class="chip">Vite</span>
+        <span class="chip">PDF.js</span>
+        <span class="chip">Mermaid</span>
       </div>
-      <div class="foot">github.com/nandhitooo/markdown-converter-web</div>
-    </div>
-    <div class="panel">
-      <img class="shot" src="images/markdown-converter.png" alt="" />
-      <div class="bar">
-        <div class="dot" style="background:#ef4444"></div>
-        <div class="dot" style="background:#f59e0b"></div>
-        <div class="dot" style="background:#22c55e"></div>
+
+      <div class="foot">
+        <span class="mark">&#8599;</span>
+        github.com/nandhitooo/markdown-converter-web
       </div>
-    </div>
+    </section>
+
+    <section class="art">
+      <div class="shell">
+        <div class="screen">
+          <div class="chrome">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="url"><span class="lock"></span>markdown-converter</span>
+          </div>
+          <img src="images/markdown-converter.png" alt="" />
+        </div>
+      </div>
+
+      <div class="badge">
+        <div class="inner"><span class="live"></span>0 uploads &middot; runs offline</div>
+      </div>
+    </section>
   </div>
-  <div class="scan"></div>
+
+  <div class="grain"></div>
 </body>
 </html>

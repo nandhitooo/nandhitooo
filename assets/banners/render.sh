@@ -8,6 +8,7 @@
 #   CHROME=/path/to/chrome ./render.sh
 #
 # Override the JPEG quality with QUALITY=2..31 (lower = better, default 3).
+# Render supersampled with SCALE=2 and the result is downscaled back to 1280x480.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,6 +22,7 @@ command -v ffmpeg >/dev/null || { echo "error: ffmpeg not found" >&2; exit 1; }
 
 OUT_DIR="../projects"
 QUALITY="${QUALITY:-3}"
+SCALE="${SCALE:-1}"
 mkdir -p "$OUT_DIR"
 
 # banner-name:output-file
@@ -43,11 +45,11 @@ for entry in "${BANNERS[@]}"; do
   tmp="$(mktemp --suffix=.png)"
   "$CHROME" \
     --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
-    --allow-file-access-from-files --force-device-scale-factor=1 \
+    --allow-file-access-from-files --force-device-scale-factor="$SCALE" \
     --window-size=1280,480 --virtual-time-budget=7000 \
     --screenshot="$tmp" "file://$PWD/$name.html" >/dev/null 2>&1
 
-  ffmpeg -loglevel error -y -i "$tmp" -q:v "$QUALITY" "$OUT_DIR/$out"
+  ffmpeg -loglevel error -y -i "$tmp" -vf "scale=1280:480:flags=lanczos" -q:v "$QUALITY" "$OUT_DIR/$out"
   rm -f "$tmp"
   echo "rendered $OUT_DIR/$out"
 done
