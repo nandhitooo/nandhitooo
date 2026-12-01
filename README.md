@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=900&color=61DAFB&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Nandhitooo+%F0%9F%91%8B;Informatics+Engineering+student+%40+PENS;Front-end+developer+%E2%80%94+React+%2B+Tailwind+CSS;Always+learning%2C+always+building+%F0%9F%9A%80" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=900&color=61DAFB&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Nandhitooo+%F0%9F%91%8B;Informatics+Engineering+student+%40+EEPIS;Full-stack+developer+%E2%80%94+React+%2B+Tailwind+%2B+Nodejs;" alt="Typing SVG" />
 
 ### I build any experiences that are easy to use and work normally.
 
@@ -16,12 +16,12 @@
 ## 🧑‍💻 About Me
 
 ```yaml
-name:      Fernandhito Dian Pratama
-role:      Fullstack Developer & Informatics Engineering Student
-campus:    Electronic Engineering Polytechnic Institute of Surabaya (EEPIS / PENS)
-location:  Nganjuk, East Java, Indonesia
-focus:     Web Development & Mobile Application
-motto:     "Do not pray for an easy life, pray for the strength to walk the line"
+name: Fernandhito Dian Pratama
+role: Fullstack Developer & Informatics Engineering Student
+campus: Electronic Engineering Polytechnic Institute of Surabaya (EEPIS / PENS)
+location: Nganjuk, East Java, Indonesia
+focus: Web Development & Mobile Application
+motto: "Do not pray for an easy life, pray for the strength to walk the line"
 ```
 
 - 🔭 Currently building on my Final Project and polishing my UI skills
@@ -35,12 +35,12 @@ motto:     "Do not pray for an easy life, pray for the strength to walk the line
 
 <br/>
 
-| Goal | Status |
-| :--- | :--- |
-| Ship a full React + Tailwind app | 🚧 In progress |
-| Contribute to open source | 🌱 Starting out |
-| Explore mobile with Flutter | 📱 Learning |
-| Strengthen backend with Laravel / Node.js | 🧱 Learning |
+| Goal                                      | Status          |
+| :---------------------------------------- | :-------------- |
+| Ship a full React + Tailwind app          | 🚧 In progress  |
+| Contribute to open source                 | 🌱 Starting out |
+| Explore mobile with Flutter               | 📱 Learning     |
+| Strengthen backend with Laravel / Node.js | 🧱 Learning     |
 
 </details>
 
@@ -124,7 +124,7 @@ A Flutter workout tracker with an offline-first Hive + Firestore sync, calorie c
 
 ![Flutter](https://img.shields.io/badge/-Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Firebase](https://img.shields.io/badge/-Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Hive](https://img.shields.io/badge/-Hive%20(offline)-F5A623?style=flat-square&logo=databricks&logoColor=white)
+![Hive](<https://img.shields.io/badge/-Hive%20(offline)-F5A623?style=flat-square&logo=databricks&logoColor=white>)
 
 [📂 Source](https://github.com/nandhitooo/wgym-app)
 
