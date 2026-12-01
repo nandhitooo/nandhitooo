@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=900&color=61DAFB&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Nandhitooo+%F0%9F%91%8B;Informatics+Engineering+student+%40+EEPIS;Full-stack+developer+%E2%80%94+React+%2B+Tailwind+%2B+Nodejs;" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=900&color=61DAFB&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Nandhitooo+%F0%9F%91%8B;Informatics+Engineering+student+%40+EEPIS;Full-stack+developer+%E2%80%94+React+%2B+Tailwind+Nodejs;" alt="Typing SVG" />
 
 ### I build any experiences that are easy to use and work normally.
 
