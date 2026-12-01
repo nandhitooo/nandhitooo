@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=900&color=61DAFB&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Nandhitooo+%F0%9F%91%8B;Informatics+Engineering+student+%40+EEPIS;Full-stack+developer+%E2%80%94+React+%2B+Tailwind+Nodejs;" alt="Typing SVG" />
+# Hi, I'm Nandhitooo
 
-### I build any experiences that are easy to use and work normally.
+## Full-stack Developer
+
+### I build experiences that are easy to use and work normally.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=nandhitooo&label=Profile%20views&color=0e75b6&style=flat)](https://github.com/nandhitooo)
 [![Followers](https://img.shields.io/github/followers/nandhitooo?label=Followers&style=flat&color=0e75b6)](https://github.com/nandhitooo?tab=followers)
