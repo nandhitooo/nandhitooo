@@ -1,10 +1,10 @@
 <div align="center">
 
-# Hi, I'm Nandhitooo
+# Nandhitooo
 
-## Full-stack Developer
+**Full-stack Developer · Informatics Engineering Student at PENS**
 
-### I build experiences that are easy to use and work normally.
+Building practical web and mobile products with clear, thoughtful interfaces.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=nandhitooo&label=Profile%20views&color=0e75b6&style=flat)](https://github.com/nandhitooo)
 [![Followers](https://img.shields.io/github/followers/nandhitooo?label=Followers&style=flat&color=0e75b6)](https://github.com/nandhitooo?tab=followers)
@@ -17,17 +17,13 @@
 
 ## 🧑‍💻 About Me
 
-```yaml
-name: Fernandhito Dian Pratama
-role: Fullstack Developer & Informatics Engineering Student
-campus: Electronic Engineering Polytechnic Institute of Surabaya (EEPIS / PENS)
-location: Nganjuk, East Java, Indonesia
-focus: Web Development & Mobile Application
-motto: "Do not pray for an easy life, pray for the strength to walk the line"
-```
+- **Name:** Fernandhito Dian Pratama
+- **Studies:** Informatics Engineering at Electronic Engineering Polytechnic Institute of Surabaya (PENS)
+- **Location:** Nganjuk, East Java, Indonesia
+- **Focus:** Web and mobile development
 
-- 🔭 Currently building on my Final Project and polishing my UI skills
-- 🌱 Learning more about **React**, **JavaScript**, and clean component design
+- 🔭 Building my final project and sharpening my UI skills
+- 🌱 Learning **React**, **JavaScript**, and clean component design
 - 🤝 Open to collaborating on web projects
 - 💬 Ask me about **HTML, CSS, JavaScript, React, or Tailwind CSS**
 - ⚡ Fun fact: I care about the details most people never notice
