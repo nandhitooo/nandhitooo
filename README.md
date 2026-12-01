@@ -17,10 +17,12 @@ Building practical web and mobile products with clear, thoughtful interfaces.
 
 ## 🧑‍💻 About Me
 
-- **Name:** Fernandhito Dian Pratama
-- **Studies:** Informatics Engineering at Electronic Engineering Polytechnic Institute of Surabaya (PENS)
-- **Location:** Nganjuk, East Java, Indonesia
-- **Focus:** Web and mobile development
+```bash
+NAME="Fernandhito Dian Pratama"
+STUDIES="Informatics Engineering, PENS"
+LOCATION="Nganjuk, East Java, Indonesia"
+FOCUS="Web and mobile development"
+```
 
 - 🔭 Building my final project and sharpening my UI skills
 - 🌱 Learning **React**, **JavaScript**, and clean component design
